@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura - Entre Líneas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../static/css/carrito.css">
+    <link rel="stylesheet" href="../static/css/factura.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text&display=swap" rel="stylesheet">
+
+    <!-- SweetAlert -->
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+</head>
+<body>
+
+<header>
+    <div class="container-logo">
+        <i class="fa-solid fa-book"></i>
+        <h1><a href="../index_car.html">Entre Líneas</a></h1>
+    </div>
+</header>
+
+<center>
+    <h1>Factura Entre Líneas</h1>
+
+    <form action="#">
+        <table>
+            <caption>FACTURA DE VENTA</caption>
+
+            <!-- Datos Cliente -->
+            <tr>
+                <th>Nombre</th>
+                <td><input type="text" id="nombre" required></td>
+                <th>Tipo Documento</th>
+                <td>
+                    <select id="tipDoc">
+                        <option value="CC">CC</option>
+                        <option value="CE">CE</option>
+                        <option value="NIT">NIT</option>
+                    </select>
+                </td>
+                <th>No. Documento</th>
+                <td><input type="text" id="numDoc" required></td>
+            </tr>
+
+            <tr>
+                <th>Dirección</th>
+                <td><input type="text" id="direccion"></td>
+                <th>Teléfono</th>
+                <td><input type="text" id="telefono"></td>
+                <th>Empleado</th>
+                <td><input type="text" id="empleado"></td>
+            </tr>
+
+            <!-- Items de libros -->
+            <tr>
+                <th>Referencia</th>
+                <th colspan="2">Descripción</th>
+                <th>Cantidad</th>
+                <th>Valor Unitario</th>
+                <th>Subtotal</th>
+            </tr>
+
+            <!-- Item 1 -->
+            <tr>
+                <td>
+                    <select id="prod1" onchange="mostrar();">
+                        <option value="0">Seleccionar libro</option>
+                    </select>
+                </td>
+                <td colspan="2"><input type="text" id="desc01" readonly></td>
+                <td><input type="number" id="cant01" onchange="mostrar();"></td>
+                <td><input type="text" id="vau01" readonly></td>
+                <td><input type="text" id="vat01" readonly></td>
+            </tr>
+
+            <!-- Item 2 -->
+            <tr>
+                <td>
+                    <select id="prod2" onchange="mostrar();">
+                        <option value="0">Seleccionar libro</option>
+                    </select>
+                </td>
+                <td colspan="2"><input type="text" id="desc02" readonly></td>
+                <td><input type="number" id="cant02" onchange="mostrar();"></td>
+                <td><input type="text" id="vau02" readonly></td>
+                <td><input type="text" id="vat02" readonly></td>
+            </tr>
+
+            <!-- Item 3 -->
+            <tr>
+                <td>
+                    <select id="prod3" onchange="mostrar();">
+                        <option value="0">Seleccionar libro</option>
+                    </select>
+                </td>
+                <td colspan="2"><input type="text" id="desc03" readonly></td>
+                <td><input type="number" id="cant03" onchange="mostrar();"></td>
+                <td><input type="text" id="vau03" readonly></td>
+                <td><input type="text" id="vat03" readonly></td>
+            </tr>
+
+            <!-- Forma de Pago -->
+            <tr>
+                <th colspan="2">Forma de Pago</th>
+                <td colspan="2">
+                    <input type="radio" name="fp" id="radio1" onchange="mostrar();"> Efectivo<br>
+                    <input type="radio" name="fp" id="radio2" onchange="mostrar();"> Nequi<br>
+                    <input type="radio" name="fp" id="radio3" onchange="mostrar();"> Crédito
+                </td>
+                <th>Subtotal</th>
+                <td><input type="text" id="subt" readonly></td>
+            </tr>
+
+            <tr>
+                <th colspan="4" rowspan="3">
+                    OBSERVACIONES: Revise su pedido antes de retirarse. ¡Gracias por su compra!
+                </th>
+                <th>IVA%</th>
+                <td><input type="text" id="iva" readonly></td>
+            </tr>
+
+            <tr>
+                <th>Descuento</th>
+                <td><input type="text" id="desc" readonly></td>
+            </tr>
+
+            <tr>
+                <th>Neto</th>
+                <td><input type="text" id="neto" readonly></td>
+            </tr>
+
+            <!-- Botones -->
+            <tr>
+                <th colspan="2"><input type="reset" value="BORRAR"></th>
+                <th colspan="4"><input type="button" value="ENVIAR" onclick="generar();"></th>
+            </tr>
+
+        </table>
+    </form>
+</center>
+
+<script>
+// ========================================
+// 1. ARRAY DE LIBROS
+// ========================================
+const libros = [
+    { categoria: "Romance", nombre: "Orgullo y Prejuicio", precio: 45000 },
+    { categoria: "Romance", nombre: "Bajo la misma estrella", precio: 38000 },
+    { categoria: "Romance", nombre: "Yo antes de ti", precio: 42000 },
+    { categoria: "Romance", nombre: "A dos metros de ti", precio: 40000 },
+    { categoria: "Novela", nombre: "Cien años de soledad", precio: 50000 },
+    { categoria: "Novela", nombre: "El Principito", precio: 28000 },
+    { categoria: "Novela", nombre: "La sombra del viento", precio: 48000 },
+    { categoria: "Novela", nombre: "Don Quijote de la Mancha", precio: 55000 },
+    { categoria: "Terror", nombre: "It", precio: 52000 },
+    { categoria: "Terror", nombre: "El Resplandor", precio: 50000 },
+    { categoria: "Terror", nombre: "Drácula", precio: 46000 },
+    { categoria: "Terror", nombre: "El Exorcista", precio: 48000 },
+    { categoria: "Ciencia ficción", nombre: "Dune", precio: 60000 },
+    { categoria: "Ciencia ficción", nombre: "Ready Player One", precio: 45000 },
+    { categoria: "Ciencia ficción", nombre: "Fundación", precio: 40000 },
+    { categoria: "Ciencia ficción", nombre: "Los juegos del hambre", precio: 38000 },
+    { categoria: "Infantil", nombre: "El monstruo de colores", precio: 35000 },
+    { categoria: "Infantil", nombre: "Matilda", precio: 37000 },
+    { categoria: "Infantil", nombre: "Charlie y la fábrica de chocolate", precio: 38000 },
+    { categoria: "Infantil", nombre: "El grúfalo", precio: 32000 },
+    { categoria: "Misterio", nombre: "El código Da Vinci", precio: 48000 },
+    { categoria: "Misterio", nombre: "Asesinato en el Orient Express", precio: 42000 },
+    { categoria: "Misterio", nombre: "La chica del tren", precio: 45000 },
+    { categoria: "Misterio", nombre: "El silencio de los corderos", precio: 50000 },
+];
+
+// ========================================
+// 2. LLENAR SELECTS
+// ========================================
+function llenarSelects() {
+    ['prod1','prod2','prod3'].forEach(id => {
+        const sel = document.getElementById(id);
+        libros.forEach(libro => {
+            const option = document.createElement('option');
+            option.value = libro.precio;
+            option.text = `${libro.nombre} (${libro.categoria})`;
+            sel.appendChild(option);
+        });
+    });
+}
+
+// ========================================
+// 3. FUNCIÓN MOSTRAR
+// ========================================
+function mostrar() {
+    ['1','2','3'].forEach(n => {
+        const prod = document.getElementById(`prod${n}`);
+        const desc = document.getElementById(`desc0${n}`);
+        const vau = document.getElementById(`vau0${n}`);
+        const cant = document.getElementById(`cant0${n}`);
+        const vat = document.getElementById(`vat0${n}`);
+
+        if(prod.value === "0"){
+            desc.value = "";
+            vau.value = 0;
+            cant.value = 0;
+            vat.value = 0;
+        } else {
+            desc.value = prod.options[prod.selectedIndex].text;
+            vau.value = prod.value;
+            vat.value = (parseFloat(cant.value) * parseFloat(vau.value) || 0).toFixed(0);
+        }
+    });
+
+    // Subtotal
+    const subtotal = 
+        parseFloat(document.getElementById('vat01').value) +
+        parseFloat(document.getElementById('vat02').value) +
+        parseFloat(document.getElementById('vat03').value);
+    document.getElementById('subt').value = subtotal.toFixed(0);
+
+    // IVA 19%
+    const iva = subtotal * 0.19;
+    document.getElementById('iva').value = iva.toFixed(0);
+
+    // Descuento según forma de pago
+    let descuento = 0;
+    if(document.getElementById('radio1')?.checked) descuento = subtotal*0.10;
+    if(document.getElementById('radio2')?.checked) descuento = subtotal*0.08;
+    if(document.getElementById('radio3')?.checked) descuento = subtotal*0.20;
+    document.getElementById('desc').value = descuento.toFixed(0);
+
+    // Neto
+    const neto = subtotal + iva - descuento;
+    document.getElementById('neto').value = neto.toFixed(0);
+}
+
+// ========================================
+// 4. SWEET ALERT
+// ========================================
+function generar(){
+    swal("Estimado cliente", "Su factura se ha generado correctamente", "success");
+}
+
+// ========================================
+// 5. EVENT LISTENER PARA LLENAR SELECTS
+// ========================================
+document.addEventListener('DOMContentLoaded', llenarSelects);
+</script>
+<script src="../static/js/factura.js"></script>
+
+</body>
+</html>

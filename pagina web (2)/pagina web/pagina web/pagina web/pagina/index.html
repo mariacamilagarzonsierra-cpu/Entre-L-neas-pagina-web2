@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entre Líneas</title>
+    <!-- CDN Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- LINK DE FONTAWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="./static/css/estilos.css">
+    
+</head>
+<body>
+    <header>
+    <div class="container-hero">
+        <div class="container hero">
+
+            <!-- 📞 Atención al usuario -->
+            <div class="customer-support">
+                <i class="fa-solid fa-headset"></i>
+                <div class="content-customer-support">
+                    <span class="text">Atención al usuario</span>
+                    <span class="number">312-0864-8123</span>
+                </div>
+            </div>
+
+            <!-- 📚 Logo -->
+            <div class="container-logo">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <h1 class="logo"><a href="/">Entre Líneas</a></h1>
+            </div>
+
+            <!-- 👤 🛍️ 🛒 Usuario – Tienda – Carrito (CORREGIDO) -->
+            <div class="container-user">
+                <i class="fa-solid fa-user"></i>
+
+                <button onclick="window.location.href='./templates/carrito.html'" 
+                        class="btn-cart">
+                    <i class="fa-solid fa-shop"></i>
+                    <span>Tienda</span>
+                </button>
+
+                <button onclick="window.location.href='./templates/index_car.html'" 
+                        class="btn-cart">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span>Carrito</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+
+            </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-navbar">
+            <nav class="navbar container">
+                <i class="fa-solid fa-bars"></i>
+                <ul class="menu">
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="./templates/nuestrosproductos.html">Nuestros productos</a></li>
+                    <li><a href="./templates/ofertasdelmes.html">Ofertas del mes</a></li>
+                    <li><a href="./templates/blogs.html">Blog</a></li>
+                    <li><a href="./templates/contacto.html">Contacto</a></li>
+                    <li><a href="./templates/fingresos.html">Iniciar Sesión</a></li>
+                </ul>
+
+                <form class="search-form">
+                    <input type="search" placeholder="Buscar...">
+                    <button class="btn-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+            </nav>
+        </div>
+    </header>
+    <div class="row">
+    <div id="carouselExampleIndicators" class="carousel slide">
+<div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+</div>
+<div class="carousel-inner">
+    <div class="carousel-item active">
+    <img src="https://www.eldiario.com.ar/wp-content/uploads/2024/01/LIBRERIAS.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+    <img src="https://i.pinimg.com/1200x/42/e2/cb/42e2cb674b7682dbc616b6eea69b96c7.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+    <img src="https://i.pinimg.com/originals/88/b6/e2/88b6e29e314c5ba1527b916db71c24c6.jpg" class="d-block w-100" alt="...">
+    </div>
+</div>
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+</button>
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+</button>
+</div>
+</div>
+</div>
+
+    <main class="main-content">
+			<section class="container container-features">
+				<div class="card-feature">
+					<i class="fa-solid fa-plane-up"></i>
+					<div class="feature-content">
+						<span>Envío gratuito a nivel mundial</span>
+						<p>En pedido superior a $150.000</p>
+					</div>
+				</div>
+        <div class="card-feature">
+					<i class="fa-solid fa-wallet"></i>
+					<div class="feature-content">
+						<span>Contrareembolso</span>
+						<p>garantimos 100% la devolución de tu dinero</p>
+					</div>
+				</div>
+				<div class="card-feature">
+					<i class="fa-solid fa-gift"></i>
+					<div class="feature-content">
+						<span>Tarjeta regalo especial</span>
+						<p>Ofrecemos bonos especiales como regalo.</p>
+					</div>
+				</div>
+				<div class="card-feature">
+					<i class="fa-solid fa-headset"></i>
+					<div class="feature-content">
+						<span>Servicio al cliente 24/7</span>
+						<p>LLámanos al 312-0864-8123 para atederte</p>
+					</div>
+        </section>
+        <!-- sección de contenido principal -->
+            <div id="contenido">
+            
+                <div class="articulo">
+                    <h1 class="heading-1">Editoriales con las que trabajamos</h1>
+                    <br>
+                    <a href="https://www.hachettebookgroup.com/"><img src="https://rafalreyzer.com/wp-content/uploads/2023/09/Hachette-Book-Group-logo-1.png" alt="" width="20%" height="20%"  ></a>
+                    <a href="https://www.planetadelibros.com/editorial/editorial-planeta/8"><img src="https://uploads-ssl.webflow.com/62168635d6ff48b08ebb9102/62b2824641236883a4800757_planeta.png" alt="" width="20%" height="20%"></a>
+                    <a href="https://www.penguinlibros.com/co/?srsltid=AfmBOopN7-w0H2NCM2XpxZXKgs83C_KUeOQNhJlXvBSwZ3rQeflzO-qJ"><img src="https://www.penguinrandomhouse.ca/themes/custom/penguin/images/logos/prh-logo.svg" alt=""  width="20%" height="20%"></a>
+                    <a href="https://editorialalmadia.com/libros"><img src="./static/img/OIP-Photoroom.png" alt=""  width="10%" height="10%"></a>
+                    <!-- sección de tabla de datos -->
+    <section class="container">
+    <h2 class="heading-1">Mejores Libros</h2>
+
+    <table class="table-books">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Cien Años de Soledad</td>
+                <td>Gabriel García Márquez</td>
+                <td>Novela</td>
+                <td>$45.000</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>El Señor de los Anillos</td>
+                <td>J.R.R. Tolkien</td>
+                <td>Fantasía</td>
+                <td>$60.000</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Orgullo y Prejuicio</td>
+                <td>Jane Austen</td>
+                <td>Romance</td>
+                <td>$35.000</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>1984</td>
+                <td>George Orwell</td>
+                <td>Ciencia Ficción</td>
+                <td>$40.000</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>It</td>
+                <td>Stephen King</td>
+                <td>Terror</td>
+                <td>$50.000</td>
+            </tr>
+
+            
+        </body>
+    </table>
+</section>
+
+<!-- SECCIÓN DE CONTACTO + UBICACIÓN EN UN SOLO CUADRO -->
+<section id="contacto" class="contact-section">
+    <div class="container">
+    <div class="contact-box">
+    <!-- CONTÁCTENOS -->
+    <h2 class="heading-1">Contáctenos</h2>
+    <form class="contact-form">
+        <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" placeholder="name@example.com">
+        </div>
+
+        <div class="form-group">
+        <label for="mensaje">Comentarios</label>
+        <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar</button>
+    </form>
+
+    <!-- SEPARADOR -->
+    <hr class="divider">
+
+    <!-- UBICACIÓN -->
+    <h2 class="heading-1">Nuestra Ubicación</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15907.966199852155!2d-74.09079963561838!3d4.595535751965005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f99a5ece3b3f3%3A0x16576f951719c138!2sLa%20Candelaria%2C%20Bogot%C3%A1!5e0!3m2!1ses-419!2sco!4v1759538644558!5m2!1ses-419!2sco" width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    </div>
+</section>
+
+
+
+<!-- SECCIÓN DE REDES SOCIALES / FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p class="footer-text">&copy; 2025 <span>@Entre Líneas</span>. Todos los derechos reservados.</p>
+    <p>
+  Visita nuestra página oficial en GitHub Pages:
+  <a href="https://github.com/mariacamilagarzonsierra-cpu/Entre-L-neaspagina.git" target="_blank">
+    https://github.com/mariacamilagarzonsierra-cpu/Entre-L-neaspagina.git
+  </a>
+</p>
+    <div class="social-icons">
+    <a href="https://www.facebook.com/?locale=es_LA" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://x.com/?lang=es" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://co.linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+        </main>
+    <!-- CDN BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome kit -->
+    <script src="https://kit.fontawesome.com/81581fb069.js" crossorigin="anonymous"></script>
+    </body>
+    
+    </html>
+
+
